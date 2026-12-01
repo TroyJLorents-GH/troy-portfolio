@@ -76,7 +76,7 @@
   .engineering-panel { position: static; height: auto; min-height: 540px; }
   // Scroll-stepped walkthrough: fixed height while pinned, with a hint and progress bar.
   .rd-stepping .engineering-panel { min-height: var(--rd-step-height, 540px); }
-  .rd-stepping .engineering-scroll-hint { display: block; color: #176ba8; }
+  .rd-stepping .engineering-scroll-hint { display: block; color: #176ba8; font-size: 12px; font-weight: 600; }
   .rd-stepping .engineering-progress { display: block; }
   .rd-stepping .engineering-progress div { background: #176ba8; }
   .engineering-code { overflow-x: auto; background: #111d28; color: #f7f8f2; }
