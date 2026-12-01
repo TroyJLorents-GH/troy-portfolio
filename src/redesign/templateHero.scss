@@ -1,0 +1,130 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+body.portfolio-redesign .rd-hero.rd-hero-template {
+  background: #fff;
+  color: #142731;
+  font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+
+  .rd-template-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: clamp(28px, 6vw, 90px);
+    align-items: center;
+    padding-block: 40px clamp(38px, 5vw, 68px);
+  }
+  .rd-template-eyebrow {
+    margin: 0 0 20px;
+    color: var(--accent);
+    font-size: .813rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0; font: 600 clamp(56px, 6.8vw, 96px)/.98 'Bricolage Grotesque', 'Segoe UI', sans-serif; letter-spacing: -.055em; }
+  h1 span { display: block; color: var(--accent); }
+  .rd-template-role { margin: 24px 0 18px; font-size: clamp(24px, 2.8vw, 39px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+  .rd-template-intro { max-width: 49ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+  .rd-template-founder { margin: 14px 0 0; font-size: .9rem; }
+  .rd-template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 22px;
+    margin-top: 25px;
+  }
+  .rd-template-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    color: var(--accent);
+    font-size: .94rem;
+    text-decoration: underline;
+    text-underline-offset: .28em;
+  }
+  .rd-template-actions a:hover { color: #102f45; }
+  .rd-template-actions .rd-template-primary {
+    gap: 14px;
+    min-height: 48px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-weight: 550;
+  }
+  .rd-template-actions .rd-template-primary:hover { background: #123f60; color: white; }
+  .rd-template-profile { display: flex; flex-direction: column; align-items: flex-start; }
+  .rd-template-profile a { min-height: 32px; }
+  .rd-template-profile small { color: var(--muted); font-size: .73rem; line-height: 1.3; }
+  .rd-template-portrait { position: relative; width: 100%; margin: 0; }
+  .rd-template-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: .93;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 180px 180px 16px 16px;
+    background: #eeeff0;
+  }
+  figcaption {
+    position: absolute;
+    bottom: 24px;
+    left: -28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px 12px 20px;
+    border: 1px solid #14273118;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 8px 30px #14273110;
+  }
+  .rd-template-caption { display: block; font-size: .88rem; line-height: 1.35; }
+  .rd-template-caption strong {
+    display: block;
+    min-width: 11ch;
+    min-height: 1.35em;
+    color: var(--accent);
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+  [data-word-toggle] {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #cedbe2;
+    border-radius: 50%;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  [data-word-toggle]:hover { background: #eef5f9; }
+  [data-word-toggle][hidden] { display: none; }
+  [data-word-toggle][aria-pressed='false'] .rd-play-icon,
+  [data-word-toggle][aria-pressed='true'] .rd-pause-icon { display: none; }
+
+  .rd-stats { margin-top: 0; border-color: var(--rules); }
+  .rd-stats li { border-color: var(--rules); }
+  .rd-stats strong { color: #142731; }
+  .rd-stats span, .rd-stats s { color: var(--muted); }
+
+  @media (max-width: 767px) {
+    .rd-template-grid { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 38px; }
+    h1 { font-size: clamp(58px, 15vw, 82px); }
+    .rd-template-eyebrow { font-size: .71rem; }
+    .rd-template-role { margin-block: 18px; font-size: 30px; }
+    .rd-template-intro { font-size: .96rem; }
+    .rd-template-portrait { width: min(100%, 390px); margin-inline: auto; }
+    .rd-template-portrait img { aspect-ratio: 1; border-radius: 140px 140px 14px 14px; }
+    figcaption { left: 12px; bottom: 15px; }
+  }
+}

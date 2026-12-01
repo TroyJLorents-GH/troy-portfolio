@@ -17,9 +17,9 @@ export const workExperience = [
     title: "Web Application Developer (Full-Stack & AI)",
     company: "ASU – School of Computing and Augmented Intelligence",
     years: "June 2024 – Present",
-    summary: "Own full-stack applications, AI services, and cloud infrastructure across ASU. Built SAMS for 300+ users, cut hiring processing time by approximately 80%, and reduced student-project hosting costs by 93%.",
+    summary: "Own full-stack applications, AI services, and cloud infrastructure across ASU. Built SAMS for 450+ users, cut hiring processing time by approximately 80%, and reduced student-project hosting costs by 93%.",
     details: [
-      "Designed and built SAMS, an end-to-end student hiring platform, owning the database, backend, and React/TypeScript frontend. Replaced a 150-200-hour manual process for hiring TAs, IAs, and graders; serves 300+ users and cut processing time by approximately 80%.",
+      "Designed and built SAMS, an end-to-end student hiring platform, owning the database, backend, and React/TypeScript frontend. Replaced a 150-200-hour manual process for hiring TAs, IAs, and graders; serves 450+ users and cut processing time by approximately 80%.",
       "Lead the rollout to other ASU schools, backed by HR leadership and the Dean of the Ira A. Fulton Schools of Engineering, with pilots underway at other colleges.",
       "Re-architected student-project hosting onto a single EC2 Windows Server instance with container isolation for each team, supporting 200+ .NET projects across four classes. Reduced the monthly AWS bill from $850 to $60, a 93% reduction.",
       "Built production AI services with Python, FastAPI, Azure AI Foundry, and LLM APIs, including document ingestion, vector search, RAG, model routing, and tool-calling workflows. Added a conversational hiring chatbot for live users.",

@@ -55,3 +55,7 @@ Logos use light-background variants to suit the drafting-paper theme (2026-09-24
 | airtable.svg | Airtable | https://cdn.simpleicons.org/airtable | https://www.airtable.com |
 | tinkercad.svg | Tinkercad | https://cdn.simpleicons.org/tinkercad | https://www.tinkercad.com |
 | autodesk.svg | Autodesk (used for Fusion 360) | https://cdn.simpleicons.org/autodesk | https://www.autodesk.com |
+| googleplay.svg | Google Play (used for Google Play Console) | https://svgl.app/library/googleplay.svg | https://play.google.com |
+| apple.svg | Apple (used for App Store Connect) | https://cdn.simpleicons.org/apple | https://www.apple.com |
+
+The Angular, Vue.js, Swift, Slack, and HubSpot SVGs are single-color versions of marks from the project's installed `@fortawesome/free-brands-svg-icons` package. Fonticons, Inc. licenses those icons under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Font Awesome Free license](https://fontawesome.com/license/free)

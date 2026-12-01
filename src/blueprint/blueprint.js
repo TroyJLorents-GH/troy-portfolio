@@ -37,7 +37,7 @@ export function initBlueprint() {
   const fit = el('div', 'bp-fit');
   const world = el('div', 'bp-world');
   const backing = el('div', 'bp-backing');
-  const intro = el('section', 'bp-intro', `<header class="bp-header"><a href="#hero" class="bp-wordmark" aria-label="Troy Lorents, home">Troy<span>.</span></a><nav aria-label="Introduction"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Let’s talk ↗</a></nav></header><div class="bp-hero-copy"><p class="eyebrow">SENIOR FULL-STACK &amp; AI ENGINEER</p><h1>${heroContent.headline}<br><span>${heroContent.continuation}</span></h1><div class="bp-hero-bottom"><p>I’m Troy Lorents. From the database to the interface, <br>and the AI systems in between.<br><span>Founder, useKnockout &amp; Automate Flows · 8+ years</span></p><a href="#about">Explore the portfolio <span>↓</span></a></div></div>`);
+  const intro = el('section', 'bp-intro', `<header class="bp-header"><a href="#hero" class="bp-wordmark" aria-label="Troy Lorents, home">Troy<span>.</span></a><nav aria-label="Introduction"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Let’s talk ↗</a></nav></header><div class="bp-hero-copy"><p class="bp-hero-role">Senior Full-Stack &amp; AI Engineer</p><div class="bp-hero-stage"><h1>TROY<br>LORENTS</h1><figure class="bp-hero-portrait"><img src="/assets/blueprint/troy-headshot.png" alt="Portrait of Troy Lorents" width="1024" height="1024" fetchpriority="high" decoding="async"></figure></div><div class="bp-hero-bottom"><div><p class="bp-hero-statement">${heroContent.headline} ${heroContent.continuation}</p><p class="bp-hero-founder">Founder, useKnockout &amp; Automate Flows · 9+ years</p></div><div class="bp-hero-actions"><a href="#work">View selected work <span aria-hidden="true">↗</span></a><a href="/assets/Lorents%20Troy%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a></div></div></div>`);
   hero.remove();
   intro.id = 'hero';
   world.append(backing, intro);
@@ -165,7 +165,7 @@ export function initBlueprint() {
       gsap.set(world, { rotationX: 0, rotationY: 0, rotation: 0, scale: 1, x: 0, y: 0 });
       gsap.set([intro, backing], { autoAlpha: 1, z: 0 });
       panels.forEach(({ panel, preview, detail }, i) => {
-        gsap.set(panel, { x: 44 + (i % 3) * 412, y: 502, z: 0, scale: .2875, height: 800, autoAlpha: i < 3 ? 1 : 0 });
+        gsap.set(panel, { x: 44 + (i % 3) * 412, y: 502, z: 0, scale: .2875, height: 800, autoAlpha: 0 });
         gsap.set(preview, { autoAlpha: 1 });
         gsap.set(detail, { autoAlpha: 0 });
       });
@@ -173,8 +173,9 @@ export function initBlueprint() {
       timeline = tl;
       tl.to(world, { ...motion.tilt, duration: 1.5 }, .6)
         .to(backing, { autoAlpha: 1, borderColor: '#2b3f4f', boxShadow: '0 40px 110px #0f1b2666', duration: 1 }, .8)
+        .to(intro.querySelector('.bp-hero-stage'), { autoAlpha: 0, duration: .55 }, 1.55)
         .to(intro, { z: 50, duration: 1.3 }, 1.8);
-      panels.slice(0, 3).forEach(({ panel }, i) => tl.to(panel, { ...slot(i), boxShadow: '0 30px 80px #0f1b2640', duration: 1.3 }, 1.8 + i * .18));
+      panels.slice(0, 3).forEach(({ panel }, i) => tl.to(panel, { ...slot(i), autoAlpha: 1, boxShadow: '0 30px 80px #0f1b2640', duration: 1.3 }, 1.8 + i * .18));
       let cursor = 4.2;
       let previous = null;
       panels.forEach(({ config, panel, preview, detail, steps }, i) => {
@@ -251,7 +252,7 @@ export function initBlueprint() {
         panels.forEach((p, i) => {
           const canRead = range?.id === p.config.id;
           setAccessible(p.detail, canRead);
-          setAccessible(p.preview, time < .6 && i < 3);
+          setAccessible(p.preview, time >= 1.8 && time < ranges[0].read && i < 3);
           if (!p.steps) return;
           const active = activeStep(p.config.id, time);
           p.steps.items.forEach((item, k) => setAccessible(item, canRead && k === active));
@@ -379,7 +380,7 @@ export function initBlueprint() {
       intro.classList.remove('is-revealing');
       revealTween = gsap.timeline({ onComplete: () => { split?.revert(); split = null; } })
         .from(split.lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .12 })
-        .from(intro.querySelectorAll('.bp-header, .bp-hero-copy > .eyebrow, .bp-hero-bottom > *'), { y: 18, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .25);
+        .from(intro.querySelectorAll('.bp-header, .bp-hero-role, .bp-hero-portrait, .bp-hero-bottom > *'), { y: 18, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .25);
     });
   }
   setup(false);
