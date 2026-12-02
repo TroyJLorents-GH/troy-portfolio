@@ -16,7 +16,7 @@ export function templateHero(portraitColor) {
       <p class="rd-template-intro">I build the whole product, from the database and API to the experience people use. 9+ years of experience, with a focus on full-stack applications and AI systems.</p>
       <p class="rd-template-founder">Founder, useKnockout &amp; Automate Flows</p>
       <div class="rd-template-actions">
-        <a class="rd-template-primary" href="https://yourpeptideiq.com/" target="_blank" rel="noopener noreferrer">Explore PeptideIQ <span aria-hidden="true">↗</span></a>
+        <a class="rd-template-primary" href="/assets/Lorents%20Troy%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
         <span class="rd-template-profile">
           <a href="https://automateflows.21st.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="rd-profile-rank">My 21st.dev profile <span aria-hidden="true">↗</span></a>
           <small id="rd-profile-rank">Weekly rank #3 of 772 · <time datetime="2026-11-29">Nov 29, 2026</time></small>
@@ -25,6 +25,7 @@ export function templateHero(portraitColor) {
           <a href="https://intheloop.engineering.asu.edu/2026/06/02/congratulations-to-the-2026-fulton-difference-award-winners/" target="_blank" rel="noopener noreferrer" aria-describedby="rd-award-note">2026 Innovation Award <span aria-hidden="true">↗</span></a>
           <small id="rd-award-note">Fulton Difference Award, ASU Engineering</small>
         </span>
+        <a href="https://yourpeptideiq.com/" target="_blank" rel="noopener noreferrer">Explore PeptideIQ <span aria-hidden="true">↗</span></a>
         <a href="#contact">Let’s talk <span aria-hidden="true">↓</span></a>
       </div>
     </div>
