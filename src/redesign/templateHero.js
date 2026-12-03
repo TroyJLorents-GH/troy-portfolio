@@ -25,7 +25,7 @@ export function templateHero(portraitColor) {
           <a href="https://intheloop.engineering.asu.edu/2026/06/02/congratulations-to-the-2026-fulton-difference-award-winners/" target="_blank" rel="noopener noreferrer" aria-describedby="rd-award-note">2026 Innovation Award <span aria-hidden="true">↗</span></a>
           <small id="rd-award-note">Fulton Difference Award, ASU Engineering</small>
         </span>
-        <a href="https://yourpeptideiq.com/" target="_blank" rel="noopener noreferrer">Explore PeptideIQ <span aria-hidden="true">↗</span></a>
+        <a href="https://useknockout.com/" target="_blank" rel="noopener noreferrer">Explore useKnockout <span aria-hidden="true">↗</span></a>
         <a href="#contact">Let’s talk <span aria-hidden="true">↓</span></a>
       </div>
     </div>
