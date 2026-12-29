@@ -1,0 +1,8 @@
+<svg viewBox="0 0 135 135" xmlns="http://www.w3.org/2000/svg" baseProfile="tiny-ps" version="1.2">
+	<title>Plumsail</title>
+	<path d="M-1-1h137v137H-1z" fill="#fff"/>
+	<g>
+		<path d="M29 103C47 89 64 57 64 0c12 0 44 19 44 66-21 14-62 33-79 37z" fill="#8e44ad" fill-rule="evenodd"/>
+		<path d="M5 112c30-2 74-21 103-40 0 11-7 62-34 62s-58-13-69-22z" fill="#f39c12" fill-rule="evenodd"/>
+	</g>
+</svg>

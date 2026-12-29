@@ -1,9 +1,9 @@
 body.portfolio-redesign {
-  --bg: #f7f8f2;
   --surface: #fff;
+  --bg: var(--surface);
   --light: #111d28;
   --muted: #4c5a64;
-  --rules: #111d2830;
+  --rules: #d2d4d7;
   --accent: #175581;
   --rd-blue: #269af9;
   --rd-navy: #111d28;
@@ -153,13 +153,13 @@ body.portfolio-redesign {
   .rd-secondary-link { color: var(--muted); }
   .rd-product-frame { overflow: hidden; border-radius: 12px; background: var(--rd-navy); }
   .rd-product-frame img { display: block; width: 100%; height: auto; }
-  .rd-system { position: relative; padding: clamp(18px, 3vw, 33px); border: 1px solid var(--rules); border-radius: 12px; background: #eef1eb; }
+  .rd-system { position: relative; padding: clamp(18px, 3vw, 33px); border: 1px solid var(--rules); border-radius: 12px; background: #f1f5f6; }
   .rd-system figcaption { margin-bottom: 24px; font-size: .9rem; font-weight: 640; }
   .rd-system-steps { position: relative; }
   .rd-system ol { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
   .rd-system li { display: grid; gap: 2px; font-size: .85rem; line-height: 1.35; }
   .rd-system li > span:last-child { color: var(--muted); }
-  .rd-system .rd-node { width: 13px; height: 13px; margin-bottom: 10px; border: 3px solid #175581; border-radius: 50%; background: #eef1eb; }
+  .rd-system .rd-node { width: 13px; height: 13px; margin-bottom: 10px; border: 3px solid #175581; border-radius: 50%; background: #f1f5f6; }
   .rd-system-track { position: absolute; top: 5.5px; left: 6.5px; right: calc((100% - 16px) / 3 - 6.5px); height: 2px; background: #c0d0db; }
   .rd-system-progress { height: 100%; background: #175581; transform-origin: left center; }
   .rd-stage.is-ready { margin-bottom: 8px; }
@@ -170,7 +170,7 @@ body.portfolio-redesign {
     overflow: clip;
     border: 1px solid var(--rules);
     border-radius: 12px;
-    background: #eef1eb;
+    background: var(--surface);
   }
   .rd-stage.is-observing .rd-stage-viewport { touch-action: pan-x pinch-zoom; }
   .rd-stage.is-ready .rd-stage-panel {
@@ -180,8 +180,7 @@ body.portfolio-redesign {
     min-width: 0;
   }
   .rd-stage.is-ready .rd-stage-outer { display: grid; overflow: clip; }
-  .rd-stage.is-ready .rd-stage-inner { display: grid; background: #fff; }
-  .rd-stage.is-ready .rd-stage-panel:last-child .rd-stage-inner { background: #f1f5f6; }
+  .rd-stage.is-ready .rd-stage-inner { display: grid; background: var(--surface); }
   .rd-stage.is-ready .rd-feature {
     padding: clamp(20px, 3.4vw, 48px);
     border: 0;
@@ -229,7 +228,7 @@ body.portfolio-redesign {
   .rd-stage-meta { margin: 0 0 12px; color: var(--accent); font: 500 .75rem/1.5 'Geist Mono', Consolas, monospace; letter-spacing: .04em; }
   :is(.rd-stage-skills, .rd-stage-experience) .rd-feature-copy p { color: var(--muted); }
   .rd-stage .rd-skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; }
-  .rd-stage-skills .rd-stage-controls { max-width: 100%; }
+  .rd-stage-skills .rd-stage-controls { max-width: 100%; min-width: 0; flex-wrap: nowrap; }
   // Skills: the group picker sits beside the section heading instead of under the panel.
   .rd-stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 24px; }
   .rd-home .rd-stage-head > :first-child { margin-bottom: 0; }
@@ -237,6 +236,7 @@ body.portfolio-redesign {
   .rd-skill-picker {
     min-width: 0;
     max-width: 100%;
+    text-overflow: ellipsis;
     min-height: 44px;
     padding: 0 .65rem;
     font: inherit;
@@ -308,6 +308,7 @@ body.portfolio-redesign {
   .rd-education-compact .education-card { padding: 18px 20px; }
   .rd-education-compact .education-card h3 { font-size: 1.05rem; }
   .rd-education-compact .mt-10 { margin-top: 20px; }
+  .rd-education-compact .credential-links a:not(:hover) { color: #175581; }
 
   #contact.rd-contact { margin-block: 0 38px; padding: 34px 0 28px; border-top: 1px solid var(--rules); }
   .rd-contact #contact-widget .contact-container { margin: 0; }
@@ -320,6 +321,7 @@ body.portfolio-redesign {
   }
   .rd-job h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 630; line-height: 1.15; letter-spacing: -.03em; }
   .rd-job-org { margin: 0; color: var(--muted); }
+  .rd-job .rd-stage-meta { color: #175581; }
   .rd-job-copy > p { margin: 0 0 12px; line-height: 1.65; }
   .rd-job-copy ul { margin: 12px 0 4px; padding-left: 1.1em; color: var(--muted); font-size: .9rem; line-height: 1.6; list-style: disc; }
   .rd-job-copy li + li { margin-top: 6px; }
@@ -340,15 +342,15 @@ body.portfolio-redesign {
     }
     .rd-rail li:first-child button { justify-items: start; }
     .rd-rail li:last-child button { justify-items: end; }
-    .rd-rail button:hover, .rd-rail button[aria-current="true"] { color: var(--accent); }
+    .rd-rail button:hover, .rd-rail button[aria-current="true"] { color: #175581; }
     .rd-rail-dot {
-      width: 18px; height: 18px; border: 3px solid #c0d0db; border-radius: 50%; background: var(--bg);
+      width: 18px; height: 18px; border: 3px solid #8394a0; border-radius: 50%; background: var(--bg);
       transition: border-color .2s, background-color .2s, box-shadow .2s, transform .2s;
     }
     // Roles already passed read as visited; the current one is filled and haloed.
     .rd-rail li:has(~ li [aria-current="true"]) .rd-rail-dot { border-color: var(--accent); }
-    .rd-rail button[aria-current="true"] { color: var(--accent); font-weight: 650; }
-    .rd-rail button[aria-current="true"] .rd-rail-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px #1755811f; transform: scale(1.12); }
+    .rd-rail button[aria-current="true"] { font-weight: 650; }
+    .rd-rail button[aria-current="true"] .rd-rail-dot { border-color: currentColor; background: currentColor; box-shadow: 0 0 0 6px #1755811f; transform: scale(1.12); }
     .rd-rail button:hover .rd-rail-dot { border-color: var(--accent); }
     .rd-track-window { margin-inline: calc(var(--rd-track-gutter, 44px) * -1); overflow: clip; }
     .rd-track-list {
@@ -367,6 +369,10 @@ body.portfolio-redesign {
   .rd-footer { border-top: 1px solid var(--rules); color: var(--muted); font-size: .875rem; }
   .rd-footer-inner { min-height: 96px; padding-right: 50px; }
 
+  @media (max-width: 1000px) {
+    .rd-stage-skills .rd-feature { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rd-stage-skills .rd-feature-copy p { max-width: 65ch; }
+  }
   @media (max-width: 740px) {
     .rd-container { width: calc(100% - 40px); }
     .rd-header-inner { flex-wrap: wrap; min-height: 64px; gap: 0 10px; padding-top: 10px; }
@@ -375,8 +381,8 @@ body.portfolio-redesign {
     .rd-home .rd-sheet > section { width: calc(100% - 40px); }
     .rd-nav-resume { min-height: 36px; padding-inline: 14px; }
     .rd-stage-controls { flex-wrap: wrap; }
-    .rd-stage-repos .rd-stage-controls { gap: 1px; }
-    .rd-stage-repos .rd-stage-controls .rd-stage-dot { min-width: 24px; }
+    :is(.rd-stage-repos, .rd-selected) .rd-stage-controls { gap: 1px; }
+    :is(.rd-stage-repos, .rd-selected) .rd-stage-controls .rd-stage-dot { min-width: 24px; }
     .rd-header nav a { font-size: .82rem; white-space: nowrap; }
     .rd-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
     .rd-portrait { justify-self: start; width: min(100%, 280px); }
@@ -406,6 +412,14 @@ body.portfolio-redesign {
     .rd-stage-toolbar { flex-wrap: wrap; }
     .rd-stage-hint { flex-basis: 100%; order: 1; }
     .rd-footer-inner { flex-wrap: wrap; gap: 6px 18px; padding-block: 20px 38px; }
+  }
+  @media (max-width: 520px) {
+    // Let a long label or a final unpaired skill take the full row.
+    .rd-stage-skills.is-ready .rd-feature { padding: 18px 12px; }
+    .rd-stage .rd-skill-grid { display: flex; flex-wrap: wrap; }
+    .rd-skill-grid > div { flex: 1 1 calc(50% - 4px); min-width: min(100%, 9rem); padding: 10px 8px; gap: 8px; }
+    .rd-skill-grid > .skill-chip-wide { flex-basis: 100%; }
+    .rd-skill-grid :is(img, svg) { width: 20px; height: 20px; }
   }
   @media (hover: none) {
     .rd-stage.is-gesture-ready .rd-stage-hint-keys { display: none; }

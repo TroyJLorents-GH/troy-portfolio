@@ -13,7 +13,8 @@ import { initBuildSteps } from './buildSteps';
 import './redesign.scss';
 
 const resumeUrl = '/assets/Lorents%20Troy%20-%20Resume.pdf';
-const comparisonPortraits = ['blue', 'light-blue'];
+const defaultPortrait = 'studio';
+const comparisonPortraits = ['green', 'blue', 'light-blue'];
 
 function makeElement(tag, className, html) {
   const element = document.createElement(tag);
@@ -24,9 +25,9 @@ function makeElement(tag, className, html) {
 
 function renderHero(heroVariant, portraitColor) {
   const bookmarkedHero = heroVariant === '21st';
-  const portrait = `<figure class="rd-portrait">
-    <img src="/assets/blueprint/troy-portrait-${portraitColor}.jpg" alt="Portrait of Troy Lorents" width="768" height="808" fetchpriority="high" decoding="async">
-  </figure>`;
+  const [width, height] = portraitColor === defaultPortrait ? [1217, 1280] : [768, 808];
+  const portraitImage = `<img src="/assets/blueprint/troy-portrait-${portraitColor}.jpg" alt="Troy Lorents" width="${width}" height="${height}" fetchpriority="high" decoding="async">`;
+  const portrait = `<figure class="rd-portrait">${portraitImage}</figure>`;
   const copy = `<div class="rd-hero-copy">
           ${bookmarkedHero ? '' : '<h1 id="rd-name">Troy Lorents</h1>'}
           <p class="rd-role">Senior Full-Stack &amp; AI Engineer</p>
@@ -42,7 +43,7 @@ function renderHero(heroVariant, portraitColor) {
     <h1 id="rd-name"><span>Troy</span> <span>Lorents</span></h1>
     ${portrait}
   </div>`;
-  const layout = heroVariant === 'template' ? templateHero(portraitColor) :
+  const layout = heroVariant === 'template' ? templateHero(portraitImage) :
     `<div class="rd-container rd-hero-layout">${bookmarkedHero ? stage + copy : copy + portrait}</div>`;
   return `<section class="rd-hero rd-hero-${bookmarkedHero ? 'bookmark' : heroVariant}" id="about" aria-labelledby="rd-name">
       ${layout}
@@ -50,7 +51,7 @@ function renderHero(heroVariant, portraitColor) {
         <li><strong>450+</strong><span>SAMS users at ASU</span></li>
         <li><strong>~80%</strong><span>Less hiring processing time</span></li>
         <li><strong><s>$850</s> $60</strong><span>Monthly AWS hosting</span></li>
-        <li><strong>200+</strong><span>Student .NET projects hosted</span></li>
+        <li><strong>600+</strong><span>Student .NET projects hosted</span></li>
       </ul>
     </section>`;
 }
@@ -181,6 +182,43 @@ function buildHome(main, sourceMain, links, workUrl, heroVariant, portraitColor)
         </div>
         </div></div>
       </article>
+      <article class="rd-stage-panel" aria-labelledby="rd-panel-aether">
+        <div class="rd-stage-outer"><div class="rd-stage-inner">
+          <div class="rd-feature">
+            <div class="rd-feature-copy">
+              <h3 id="rd-panel-aether">AETHER</h3>
+              <p>A free reference library of motion components for other developers. Run each one live, tune it, and copy its full source. Built with GSAP, anime.js, WebGL, SVG, and CSS.</p>
+              <div class="rd-actions">
+                <a class="rd-text-link" href="https://aether-motion-lab-gilt.vercel.app/" target="_blank" rel="noopener noreferrer">Browse the components <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="rd-stage-visual">
+              <figure class="rd-product-frame">
+                <img src="/assets/blueprint/aether-preview.jpg" alt="AETHER homepage with a grid of live motion components and filters by tool" width="1440" height="810" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </div></div>
+      </article>
+      <article class="rd-stage-panel" aria-labelledby="rd-panel-gsap-explorer">
+        <div class="rd-stage-outer"><div class="rd-stage-inner">
+          <div class="rd-feature">
+            <div class="rd-feature-copy">
+              <h3 id="rd-panel-gsap-explorer">GSAP Explorer</h3>
+              <p>A free reference site for web animation. Try every GSAP plugin, play with Anime.js and Three.js effects, work through fix guides, and copy the code into your own project.</p>
+              <div class="rd-actions">
+                <a class="rd-text-link" href="https://gsap-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the site <span aria-hidden="true">↗</span></a>
+                <a class="rd-text-link rd-secondary-link" href="https://gsap-explorer.vercel.app/playground.html" target="_blank" rel="noopener noreferrer">Open playground <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="rd-stage-visual">
+              <figure class="rd-product-frame">
+                <img src="/assets/blueprint/gsap-explorer-preview.jpg" alt="GSAP Explorer homepage with two intertwined 3D coils beside the headline Explore GSAP in motion" width="1440" height="810" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </div></div>
+      </article>
         </div>
         <div class="rd-stage-toolbar" hidden>
           <div class="rd-stage-controls" role="group" aria-label="Browse selected work">
@@ -190,6 +228,8 @@ function buildHome(main, sourceMain, links, workUrl, heroVariant, portraitColor)
             <button type="button" class="rd-stage-dot" data-rd-panel="2" aria-label="Show PeptideIQ" aria-controls="rd-stage-viewport"><span></span></button>
             <button type="button" class="rd-stage-dot" data-rd-panel="3" aria-label="Show Agent OS" aria-controls="rd-stage-viewport"><span></span></button>
             <button type="button" class="rd-stage-dot" data-rd-panel="4" aria-label="Show SAMS" aria-controls="rd-stage-viewport"><span></span></button>
+            <button type="button" class="rd-stage-dot" data-rd-panel="5" aria-label="Show AETHER" aria-controls="rd-stage-viewport"><span></span></button>
+            <button type="button" class="rd-stage-dot" data-rd-panel="6" aria-label="Show GSAP Explorer" aria-controls="rd-stage-viewport"><span></span></button>
             <button type="button" class="rd-stage-arrow" data-rd-step="1" aria-label="Next project" aria-controls="rd-stage-viewport">→</button>
           </div>
           <p class="rd-stage-hint" id="rd-stage-hint">
@@ -294,9 +334,9 @@ export function initRedesign(params) {
   const requestedHero = params.get('hero');
   const heroVariant = ['21st', 'side-by-side'].includes(requestedHero) ? requestedHero : 'template';
   const requestedPortrait = params.get('photo');
-  const portraitColor = heroVariant !== 'side-by-side' && comparisonPortraits.includes(requestedPortrait) ? requestedPortrait : 'green';
+  const portraitColor = heroVariant !== 'side-by-side' && comparisonPortraits.includes(requestedPortrait) ? requestedPortrait : defaultPortrait;
   const heroQuery = heroVariant === 'template' ? '' : `&hero=${heroVariant}`;
-  const photoQuery = portraitColor === 'green' ? '' : `&photo=${portraitColor}`;
+  const photoQuery = portraitColor === defaultPortrait ? '' : `&photo=${portraitColor}`;
   const homeUrl = `?view=redesign${heroQuery}${photoQuery}`;
   const workUrl = `${homeUrl}&section=work`;
   const main = makeElement('main', work ? 'rd-work-page' : 'rd-home');

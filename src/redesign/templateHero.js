@@ -7,7 +7,7 @@ gsap.registerPlugin(TextPlugin);
 const specialties = ['websites', 'AI agents', 'chatbots', 'apps', 'databases', 'backends', 'frontends', 'games', 'brands'];
 
 // Adapted from the local Shadcn Space Resume preview. See /licenses/shadcn-space-resume.txt.
-export function templateHero(portraitColor) {
+export function templateHero(portraitImage) {
   return `<div class="rd-container rd-template-grid">
     <div class="rd-template-copy">
       <p class="rd-template-eyebrow">Full-stack products. Intelligent systems.</p>
@@ -19,7 +19,7 @@ export function templateHero(portraitColor) {
         <a class="rd-template-primary" href="/assets/Lorents%20Troy%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
         <span class="rd-template-profile">
           <a href="https://automateflows.21st.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="rd-profile-rank">My 21st.dev profile <span aria-hidden="true">↗</span></a>
-          <small id="rd-profile-rank">Weekly rank #3 of 772 · <time datetime="2026-11-29">Nov 29, 2026</time></small>
+          <small id="rd-profile-rank">Ranked #2 of 779 authors · <time datetime="2026-12-02">Dec 2, 2026</time></small>
         </span>
         <span class="rd-template-profile">
           <a href="https://intheloop.engineering.asu.edu/2026/06/02/congratulations-to-the-2026-fulton-difference-award-winners/" target="_blank" rel="noopener noreferrer" aria-describedby="rd-award-note">2026 Innovation Award <span aria-hidden="true">↗</span></a>
@@ -30,7 +30,7 @@ export function templateHero(portraitColor) {
       </div>
     </div>
     <figure class="rd-template-portrait">
-      <img src="/assets/blueprint/troy-portrait-${portraitColor}.jpg" alt="Troy Lorents" width="768" height="808" fetchpriority="high" decoding="async">
+      ${portraitImage}
       <figcaption>
         <span class="rd-sr-only">I build ${specialties.slice(0, -1).join(', ')}, and ${specialties[specialties.length - 1]}.</span>
         <span class="rd-template-caption" aria-hidden="true">I build <strong data-build-word>${specialties[0]}.</strong></span>

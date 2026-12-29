@@ -1,10 +1,6 @@
 .portfolio-redesign :is(.rd-work-page, .rd-sheet) {
-  --bg: #f7f8f2;
-  --surface: #fff;
-  --light: #111d28;
   --muted: #53616b;
   --accent: #269af9;
-  --rules: #111d2826;
   color: var(--light);
   background: var(--bg);
   width: 100%;
@@ -67,12 +63,14 @@
   .case-node span { font-size: 11px; color: #c3d0da; line-height: 1.5; }
   .engineering-layout { grid-template-columns: minmax(240px, .75fr) minmax(0, 1.7fr); }
   .engineering-story { background: var(--bg); }
+  .engineering-story .eyebrow { font-size: 12px; }
+  .engineering-toolbar a, .schema-title small, .schema-row em { color: #175581; }
   .engineering-guide h2 { font-size: 30px; }
   .rd-tabs-ready .engineering-tabs { display: block; }
   .engineering-tabs button { grid-template-columns: 1fr; min-height: 52px; font: inherit; cursor: pointer; }
-  .engineering-tabs button > span { grid-column: 1; font-size: 12px; }
-  .engineering-tabs button[aria-selected='true'] { border-color: #176ba8; }
-  .engineering-tabs button[aria-selected='true'] strong { color: #176ba8; }
+  .engineering-tabs button > span { grid-column: 1; }
+  .engineering-tabs button[aria-selected='true'] { border-color: #176ba8; color: #176ba8; }
+  .engineering-tabs button[aria-selected='true'] strong { color: inherit; }
   .engineering-panel { position: static; height: auto; min-height: 540px; }
   // Scroll-stepped walkthrough: fixed height while pinned, with a hint and progress bar.
   .rd-stepping .engineering-panel { min-height: var(--rd-step-height, 540px); }
@@ -80,9 +78,12 @@
   .rd-stepping .engineering-progress { display: block; }
   .rd-stepping .engineering-progress div { background: #176ba8; }
   .engineering-code { overflow-x: auto; background: #111d28; color: #f7f8f2; }
+  .lookup-demo > p { color: #c3d0da; font-size: 14px; }
+  .lookup-fields label { font-size: 12px; }
   .lookup-fields select { background: white; color: #111d28; border-color: var(--rules); }
-  .lookup-fields select:disabled { color: #687681; }
-  #demo-reset { color: #176ba8; }
+  .lookup-fields select:disabled { background: #d5e0e8; color: #4c5a64; opacity: 1; }
+  .lookup-result.is-complete { color: #111d28; }
+  #demo-reset { color: #8fc3e6; font-size: 12px; }
   .archive-tools input { color: var(--light); background: white; border-color: var(--rules); }
   .archive-card .project-copy { max-width: 850px; }
   .project-tags { gap: 8px; }
@@ -113,8 +114,10 @@
     .metric-card { box-shadow: none; background: transparent; border-color: var(--rules); border-top: 2px solid var(--accent); }
   }
   #skills summary .font-display { font-size: 28px; }
-  .skill-glyph { width: 24px; height: 24px; display: grid; place-items: center; flex-shrink: 0; }
-  .skill-glyph::before { content: ''; width: 6px; height: 6px; border: 1px solid var(--muted); transform: rotate(45deg); }
+
+  @media (max-width: 420px) {
+    .lookup-fields { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 900px) {
     .work-case, .engineering-layout { grid-template-columns: 1fr; }
@@ -130,7 +133,6 @@
     .case-node { flex: 1 1 40%; }
     .case-anatomy > div { grid-template-columns: 1fr; gap: 4px; }
     .engineering-panel-body { padding: 20px 16px; }
-    .engineering-toolbar { flex-wrap: wrap; }
     .engineering-panel { min-height: 0; }
     .case-body h3 { font-size: 30px; }
   }

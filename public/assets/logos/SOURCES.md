@@ -59,3 +59,41 @@ Logos use light-background variants to suit the drafting-paper theme (2026-09-24
 | apple.svg | Apple (used for App Store Connect) | https://cdn.simpleicons.org/apple | https://www.apple.com |
 
 The Angular, Vue.js, Swift, Slack, and HubSpot SVGs are single-color versions of marks from the project's installed `@fortawesome/free-brands-svg-icons` package. Fonticons, Inc. licenses those icons under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Font Awesome Free license](https://fontawesome.com/license/free)
+
+## Skills icons from 21st
+
+[21st](https://21st.dev/) returned the light-background marks below from SVGL and two navigation headers in 21st Sites. These files are served locally. The jQuery, SQLite, Pinecone and Langfuse files use the symbol paths without the lettering so they remain legible at 24px. The OpenRouter asset omits an unresolved clip reference.
+
+| File | Brand | Source |
+| --- | --- | --- |
+| `mcp.svg` | [Model Context Protocol](https://modelcontextprotocol.io/) | [SVGL](https://svgl.app/library/model-context-protocol-light.svg) |
+| `antigravity.svg` | [Google Antigravity](https://www.google.com/antigravity) | [SVGL](https://svgl.app/library/antigravity.svg) |
+| `opencode.svg` | [OpenCode](https://opencode.ai/) | [SVGL](https://svgl.app/library/opencode.svg) |
+| `langchain.svg` | [LangChain](https://www.langchain.com/) | [SVGL](https://svgl.app/library/langchain-logo.svg) |
+| `ollama.svg` | [Ollama](https://www.ollama.com/) | [SVGL](https://svgl.app/library/ollama_light.svg) |
+| `openrouter.svg` | [OpenRouter](https://openrouter.ai/) | [SVGL](https://svgl.app/library/openrouter_light.svg) |
+| `jquery.svg` | [jQuery](https://jquery.com) | [SVGL](https://svgl.app/library/jquery.svg) |
+| `sqlite.svg` | [SQLite](https://www.sqlite.org/) | [SVGL](https://svgl.app/library/sqlite.svg) |
+| `langfuse.svg` | [Langfuse](https://langfuse.com/) | [21st Sites](https://21st.dev/community/sites?site=langfuse.com&section=01-section) |
+| `pinecone.svg` | [Pinecone](https://www.pinecone.io/) | [21st Sites](https://21st.dev/community/sites?site=www.pinecone.io&section=01-section) |
+
+LangChain, CrewAI, Ollama, Pinecone, Langfuse, OpenRouter and ElevenLabs each represent one of the tools named on a grouped card.
+
+## Product sites and icon libraries
+
+| File | Product | Source SVG |
+| --- | --- | --- |
+| `crewai.svg` | CrewAI | [LobeHub](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/crewai-color.svg) |
+| `elevenlabs.svg` | ElevenLabs | [LobeHub](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/elevenlabs.svg) |
+| `servicenow.svg` | ServiceNow | [Allogo](https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/servicenow/icon.svg) |
+| `powerbi.svg` | Power BI | [Dashboard Icons](https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg) |
+| `power-automate.svg` | Power Automate | [Microsoft](https://www.microsoft.com/content/dam/microsoft/final/en-us/microsoft-product-and-services/power-platform/Microsoft-Power-Platform-Icons-Power-Automate.svg) |
+| `power-apps.svg` | Power Apps | [Microsoft](https://www.microsoft.com/content/dam/microsoft/final/en-us/microsoft-product-and-services/power-platform/Microsoft_Power_Platform_Icons_PowerApps.svg) |
+| `blueprism.svg` | Blue Prism | [SS&C Blue Prism](https://www.blueprism.com/assets/favicons/safari-pinned-tab.svg) |
+| `plumsail.svg` | Plumsail | [Plumsail](https://plumsail.com/assets/bimi/logo.svg) |
+| `project-neo.svg` | Project Neo | [Adobe](https://helpx.adobe.com/content/dam/help/mnemonics/project-neo.svg) |
+| `firefly.svg` | Firefly | [Adobe](https://www.adobe.com/cc-shared/assets/img/firefly.svg) |
+
+The Blue Prism mask uses the `#0081cb` color specified by its [publisher](https://www.blueprism.com/). The Power BI file declares a viewBox matching the supplied 96 × 96 canvas for display at smaller sizes. See the [third-party notices](THIRD-PARTY-NOTICES.txt) for [LobeHub](https://github.com/lobehub/lobe-icons), [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) and [Allogo](https://github.com/callback-io/allogo).
+
+The [skill icon sprite](../skill-icons.svg) contains original two-color symbols for the 27 concepts without a specific brand. Each symbol is decorative and paired with a visible text label.
